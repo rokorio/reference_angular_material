@@ -1,0 +1,185 @@
+<p>btns-icons works!</p>
+<h1>buttons</h1>
+
+<button matButton>basic button</button>
+<button matButton disabled>disabled</button>
+<a matButton href="/" target="_blank">my link</a>
+
+<mat-divider />
+<button matButton="elevated">eleveted</button>
+<button matButton="elevated" disabled="disabled">disabled</button>
+<a matButton="elevated" href="" target="_blank">elevate</a>
+<mat-divider />
+<button matButton="outlined">outline</button>
+
+<mat-divider />
+<p>filled</p>
+<button matButton="filled">filled</button>
+<a href="http://" target="_blank" matButton="filled"> link</a>
+
+<mat-divider />
+<section>
+  <button matButton="tonal">tonal</button>
+</section>
+
+<mat-divider />
+<button matIconButton aria-label="vertic example">
+  <mat-icon>open_in_new</mat-icon>
+</button>
+<button matIconButton disabled>
+  <mat-icon> more_vert</mat-icon>
+</button>
+<button matIconButton>
+  <mat-icon>delete</mat-icon>
+</button>
+<button matFab>
+  <mat-icon>delete</mat-icon>
+</button>
+<button matMiniFab>
+  <mat-icon>delete</mat-icon>
+</button>
+<button matFab extended>
+  <mat-icon>delete</mat-icon>
+</button>
+<a matFab extended routerLink=".">
+  <mat-icon>favorite</mat-icon>
+  Link
+</a>
+
+<button matMiniFab>
+  <mat-icon>menu</mat-icon>
+</button>
+<mat-divider />
+<button matFab extended>
+  <mat-icon>home</mat-icon>
+  Home
+</button>
+<mat-divider />
+<mat-form-field>
+  <mat-label>input</mat-label>
+  <input matInput /> </mat-form-field
+><br />
+<mat-form-field appearance="outline">
+  <mat-label>Email</mat-label>
+  <input matInput /> </mat-form-field
+><br />
+<mat-form-field appearance="fill">
+  <mat-label> favorite Food </mat-label>
+  <mat-select>
+    <mat-option value="pizza">Pizza</mat-option>
+    <mat-option value="burger">Burger</mat-option>
+  </mat-select>
+</mat-form-field>
+<br>
+<mat-form-field>
+  <mat-label>Select</mat-label>
+  <mat-select>
+    <mat-option value="one">First option</mat-option>
+    <mat-option value="two">Second option</mat-option>
+  </mat-select>
+</mat-form-field>
+<br>
+<mat-form-field appearance="outline">
+  <mat-label>Textarea</mat-label>
+  <textarea matInput></textarea>
+</mat-form-field>
+<p>
+    
+  <mat-form-field appearance="fill">
+    <mat-label>Fill form field</mat-label>
+    <input matInput placeholder="Placeholder">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+
+</p>
+<p>
+    <mat-form-field appearance="outline">
+    <mat-label>Outline form field</mat-label>
+    <input matInput placeholder="Placeholder">
+    <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+    <mat-hint>Hint</mat-hint>
+  </mat-form-field>
+</p>
+<div class="example-container">
+  <form [formGroup]="options">
+    <mat-checkbox [formControl]="hideRequiredControl">Hide required marker</mat-checkbox>
+    <div>
+      <label>Float label: </label>
+      <mat-radio-group [formControl]="floatLabelControl">
+        <mat-radio-button value="auto">Auto</mat-radio-button>
+        <mat-radio-button value="always">Always</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <div class="example-form-fields">
+      <mat-form-field [hideRequiredMarker]="hideRequired()" [floatLabel]="floatLabel()">
+        <input matInput placeholder="Simple placeholder" required />
+      </mat-form-field>
+
+      <mat-form-field [floatLabel]="floatLabel()">
+        <mat-label>Both a label and a placeholder</mat-label>
+        <input matInput placeholder="Simple placeholder" />
+      </mat-form-field>
+
+      <mat-form-field [hideRequiredMarker]="hideRequired()" [floatLabel]="floatLabel()">
+        <mat-select required>
+          <mat-option>-- None --</mat-option>
+          <mat-option value="option">Option</mat-option>
+        </mat-select>
+        <mat-label><mat-icon>favorite</mat-icon> <strong> Fancy</strong> <em> label</em></mat-label>
+      </mat-form-field>
+    </div>
+  </form>
+</div>
+<div>
+    <mat-form-field hintLabel="Max 10 characters">
+    <mat-label>Enter some input</mat-label>
+    <input matInput #input maxlength="10" placeholder="Ex. Nougat" (input)="onInput($event)" />
+    <mat-hint align="end">{{value().length}}/10</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Select me</mat-label>
+    <mat-select>
+      <mat-option value="option">Option</mat-option>
+    </mat-select>
+    <mat-hint align="end">Here's the dropdown arrow ^</mat-hint>
+  </mat-form-field>
+</div>
+<div>
+    <mat-form-field>
+    <mat-label>Enter your email</mat-label>
+    <input
+      matInput
+      placeholder="pat@example.com"
+      [formControl]="email"
+      (blur)="updateErrorMessage()"
+      required
+    />
+    @if (email.invalid) {
+      <mat-error>{{errorMessage()}}</mat-error>
+    }
+  </mat-form-field>
+</div>
+<div class="example-container">
+  <mat-form-field>
+    <mat-label>Enter your password</mat-label>
+    <input matInput [type]="hide() ? 'password' : 'text'" />
+    <button
+      matIconButton
+      matSuffix
+      (click)="clickEvent($event)"
+      [attr.aria-label]="'Hide password'"
+      [attr.aria-pressed]="hide()"
+    >
+      <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <mat-form-field floatLabel="always">
+    <mat-label>Amount</mat-label>
+    <input matInput type="number" class="example-right-align" placeholder="0" />
+    <span matTextPrefix>$&nbsp;</span>
+    <span matTextSuffix>.00</span>
+  </mat-form-field>

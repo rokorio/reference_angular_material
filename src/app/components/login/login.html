@@ -1,0 +1,45 @@
+;
+<div class="container">
+  <div class="inter">
+    <p>
+        <h4>Email:</h4>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput 
+           placeholder="pat@example.com"
+      [formControl]="email"
+      (blur)="updateErrorMessage()"
+      required
+    />
+    @if (email.invalid) {
+      <mat-error>{{errorMessage()}}</mat-error>
+    }
+      </mat-form-field>
+    
+    <p>
+        <h4>password:</h4>
+      <mat-form-field appearance="outline">
+        <mat-label>Enter your password</mat-label>
+        <input matInput
+         [type]="hide() ? 'password' : 'text'"
+         [formControl]="password"
+         (blur)="errortwo()"
+         required />
+        <button
+          matIconButton
+          matSuffix
+          
+          (click)="clickEvent($event)"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide()"
+        >
+          <mat-icon>{{ hide() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+       
+      </mat-form-field>
+    
+    <p class="btn">
+        <button matButton="filled"  type="submit">Login</button>
+    </p>
+  </div>
+</div>
